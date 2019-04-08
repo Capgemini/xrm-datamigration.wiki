@@ -24,48 +24,43 @@ The is a simple example of the configuration files for active Contacts.
 
 2. **Export Config**  
 
-		```json
-		   {
-		      "CrmMigrationToolSchemaPaths": [
-		         "ConfigDataSchema.xml"
-		      ],
-		      "CrmMigrationToolSchemaFilters": {
-		      },
-		     "PageSize": 1000,
-		     "BatchSize": 1000,
-		     "TopCount": 10000,
-		     "OnlyActiveRecords": false,
-		     "JsonFolderPath": "Extract",
-		     "OneEntityPerBatch": true,
-		     "FilePrefix": "EX0.1",
-		     "SeperateFilesPerEntity": true,
-		     "LookupMapping": {}
-		   }
-		```
+```json
+   {
+     "CrmMigrationToolSchemaPaths": [
+        "ConfigDataSchema.xml"
+     ],
+     "CrmMigrationToolSchemaFilters": {
+     },
+     "PageSize": 1000,
+     "BatchSize": 1000,
+     "TopCount": 10000,
+     "OnlyActiveRecords": false,
+     "JsonFolderPath": "Extract",
+     "OneEntityPerBatch": true,
+     "FilePrefix": "EX0.1",
+     "SeperateFilesPerEntity": true,
+     "LookupMapping": {}
+   }
+```
 
 3. **Import Config**  
 
-		```json
-		   {
-		     "IgnoreStatuses": false,
-		     "IgnoreSystemFields": true,
-		     "MigrationConfig": {
-		       "ApplyAliasMapping": true,
-		       "SourceRootBUName": "Example1BU",
-		       "Mappings": {}
-		     },
-		     "SaveBatchSize": 200,
-		     "JsonFolderPath": "Extract",
-		     "DeactivateAllProcesses": false,
-		     "FilePrefix": "EX0.1",
-		     "PassOneReferences": [
-		       "businessunit",
-		       "subject",
-		       "uom",
-		       "uomschedule",
-		       "queue"
-		     ]
-		   }
+```json
+   {
+     "IgnoreStatuses": false,
+     "IgnoreSystemFields": true,
+     "MigrationConfig": {
+     "ApplyAliasMapping": true,
+     "SourceRootBUName": "Example1BU",
+       "Mappings": {}
+     },
+     "SaveBatchSize": 200,
+     "JsonFolderPath": "Extract",
+     "DeactivateAllProcesses": false,
+     "FilePrefix": "EX0.1",
+     "PassOneReferences": [
+     ]
+   }
 		```
 
 
