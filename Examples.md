@@ -30,10 +30,6 @@ The is a simple example of the configuration files for active Contacts.
 		         "ConfigDataSchema.xml"
 		      ],
 		      "CrmMigrationToolSchemaFilters": {
-		         "businessunit": "<filter type=\"and\"><condition attribute=\"parentbusinessunitid\" operator=\"not-null\" /></filter>",
-		         "team": "<filter type=\"and\"><condition attribute=\"teamtype\" value=\"0\" operator=\"eq\"/><condition attribute=\"businessunitid\" value=\"{932ECBF3-5031-E911-A978-0022480149C2}\" operator=\"eq\" uitype=\"businessunit\" uiname=\"Developer Services\"/></filter>\n",
-		         "subject": "<filter type=\"and\"><condition attribute=\"title\" operator=\"neq\" value=\"Default Subject\" /></filter>",
-		         "queue": "<filter type=\"and\"><condition attribute=\"name\" value=\"&lt;%\" operator=\"not-like\"/></filter>"
 		      },
 		     "PageSize": 1000,
 		     "BatchSize": 1000,
