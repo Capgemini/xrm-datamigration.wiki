@@ -153,8 +153,151 @@ The is a example of the configuration files for Team and Queues.
 
 ## Example 3
 
-The installation of the Nuget package will modify the .csproj file to add tasks into the project build process. When the "Clean" command is run on the project, the `ExtractCrmCustomizations.ps1` powershell script will be executed using the configuration files that are mentioned on the [Setup page](https://github.com/Capgemini/msbuild-xrm-sourcecontrol/wiki/Setup) to connect to Dynamics and extract the solution files into the "Src" folder of the project.
+The is a simple example of the configuration files for active Contacts.
+
+1. **Schema File**  
+
+```xml
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <entity name="team" displayname="Team" etc="9" primaryidfield="teamid" primarynamefield="name" disableplugins="false">
+    <fields>
+      <field displayname="Team" name="teamid" type="guid" primaryKey="true" customfield="false" />
+      <field displayname="Team Name" name="name" type="string" primaryKey="false" customfield="false" />
+      <field displayname="Business Unit" name="businessunitid" type="entityreference" primaryKey="false" lookupType="businessunit" customfield="false" />
+    </fields>
+    <relationships>
+      <relationship name="teamroles" manyToMany="true" isreflexive="false" relatedEntityName="teamroles" m2mTargetEntity="role" m2mTargetEntityPrimaryKey="roleid" />
+    </relationships>
+  </entity>
+</entities>
+```
+
+2. **Export Config**  
+
+```json
+   {
+     "CrmMigrationToolSchemaPaths": [
+        "ConfigDataSchema.xml"
+     ],
+     "CrmMigrationToolSchemaFilters": {
+     },
+     "PageSize": 1000,
+     "BatchSize": 1000,
+     "TopCount": 10000,
+     "OnlyActiveRecords": false,
+     "JsonFolderPath": "Extract",
+     "OneEntityPerBatch": true,
+     "FilePrefix": "EX0.1",
+     "SeperateFilesPerEntity": true,
+     "LookupMapping": {}
+   }
+```
+
+3. **Import Config**  
+
+```json
+   {
+     "IgnoreStatuses": false,
+     "IgnoreSystemFields": true,
+     "MigrationConfig": {
+     "ApplyAliasMapping": true,
+     "SourceRootBUName": "Example1BU",
+       "Mappings": {}
+     },
+     "SaveBatchSize": 200,
+     "JsonFolderPath": "Extract",
+     "DeactivateAllProcesses": false,
+     "FilePrefix": "EX0.1",
+     "PassOneReferences": [
+     ]
+   }
+```
+
+
+
+
+
 
 ## Example 4
 
-The installation of the Nuget package will modify the .csproj file to add tasks into the project build process. When the "Clean" command is run on the project, the `ExtractCrmCustomizations.ps1` powershell script will be executed using the configuration files that are mentioned on the [Setup page](https://github.com/Capgemini/msbuild-xrm-sourcecontrol/wiki/Setup) to connect to Dynamics and extract the solution files into the "Src" folder of the project.
+The is a simple example of the configuration files for active Contacts.
+
+1. **Schema File**  
+
+```xml
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <entity name="systemuser" displayname="User" etc="8" primaryidfield="systemuserid" primarynamefield="fullname" disableplugins="false">
+    <fields>
+      <field displayname="User Name" name="domainname" type="string" primaryKey="false" customfield="false" />
+      <field displayname="Last Name" name="lastname" type="string" primaryKey="false" customfield="false" />
+      <field displayname="First Name" name="firstname" type="string" primaryKey="false" customfield="false" />
+      <field displayname="User" name="systemuserid" type="guid" primaryKey="true" customfield="false" />
+      <field displayname="Access Mode" name="accessmode" type="optionsetvalue" primaryKey="false" customfield="false" />
+      <field displayname="Business Unit" name="businessunitid" type="entityreference" primaryKey="false" lookupType="businessunit" customfield="false" />
+    </fields>
+     <relationships>
+      <relationship name="systemuserprofiles" manyToMany="true" isreflexive="false" relatedEntityName="systemuserprofiles" m2mTargetEntity="fieldsecurityprofile" m2mTargetEntityPrimaryKey="fieldsecurityprofileid" />
+      <relationship name="systemuserroles" manyToMany="true" isreflexive="false" relatedEntityName="systemuserroles" m2mTargetEntity="role" m2mTargetEntityPrimaryKey="roleid" />
+      <relationship name="teammembership" manyToMany="true" isreflexive="false" relatedEntityName="teammembership" m2mTargetEntity="team" m2mTargetEntityPrimaryKey="teamid" />
+    </relationships>
+  </entity>
+  <entity name="usersettings" displayname="User Settings" etc="150" primaryidfield="systemuserid" disableplugins="false">
+    <fields>
+      <field displayname="" name="dateseparator" type="string" primaryKey="false" customfield="false" />
+      <field displayname="" name="systemuserid" type="guid" primaryKey="true" customfield="false" />
+      <field displayname="" name="userprofile" type="string" primaryKey="false" customfield="false" />
+      <field displayname="" name="dateformatstring" type="string" primaryKey="false" customfield="false" />
+      <field displayname="" name="timeseparator" type="string" primaryKey="false" customfield="false" />
+      <field displayname="" name="currencysymbol" type="string" primaryKey="false" customfield="false" />
+      <field displayname="" name="decimalsymbol" type="string" primaryKey="false" customfield="false" />
+      <field displayname="" name="timeformatstring" type="string" primaryKey="false" customfield="false" />
+    </fields>
+    <relationships />
+  </entity>
+ </entities>
+```
+
+2. **Export Config**  
+
+```json
+   {
+     "CrmMigrationToolSchemaPaths": [
+        "ConfigDataSchema.xml"
+     ],
+     "CrmMigrationToolSchemaFilters": {
+     },
+     "PageSize": 1000,
+     "BatchSize": 1000,
+     "TopCount": 10000,
+     "OnlyActiveRecords": false,
+     "JsonFolderPath": "Extract",
+     "OneEntityPerBatch": true,
+     "FilePrefix": "EX0.1",
+     "SeperateFilesPerEntity": true,
+     "LookupMapping": {}
+   }
+```
+
+3. **Import Config**  
+
+```json
+   {
+     "IgnoreStatuses": false,
+     "IgnoreSystemFields": true,
+     "MigrationConfig": {
+     "ApplyAliasMapping": true,
+     "SourceRootBUName": "Example1BU",
+       "Mappings": {}
+     },
+     "SaveBatchSize": 200,
+     "JsonFolderPath": "Extract",
+     "DeactivateAllProcesses": false,
+     "FilePrefix": "EX0.1",
+     "PassOneReferences": [
+     ]
+   }
+```
+
+
+
+
