@@ -76,7 +76,9 @@ The is a simple example of the configuration files for active Contacts.
 
 ## Example 2
 
-The installation of the Nuget package will modify the .csproj file to add tasks into the project build process. When the "Clean" command is run on the project, the `ExtractCrmCustomizations.ps1` powershell script will be executed using the configuration files that are mentioned on the [Setup page](https://github.com/Capgemini/msbuild-xrm-sourcecontrol/wiki/Setup) to connect to Dynamics and extract the solution files into the "Src" folder of the project.
+An example of how to migrate new Teams and Team Roles.
+
+link
 
 ## Example 3
 
