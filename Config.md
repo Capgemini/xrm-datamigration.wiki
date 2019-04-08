@@ -31,14 +31,22 @@
 
 - **_LookupMapping_**                 ??????
 
-
-
-
-
-
-
-
-
-
-
 ## Import Config
+- **Defines details of the run parameters for the Export.**  
+  JSON document 
+
+- **_IgnoreStatuses_**                Defines the folder that holds the exported files.
+
+- **_IgnoreSystemFields_**             Manages the ?????
+
+- **_MigrationConfig_**                    Defines the common prefix for all exported files
+
+- **_SaveBatchSize_**                Forces the export files to contain only one CRM entity.
+
+- **_JsonFolderPath_**                    Defines the common prefix for all exported files
+
+- **_FilePrefix_**                    Defines the common prefix for all exported files
+
+- **_DeactivateAllProcesses_**        Forces the export files to contain only one CRM entity.
+
+- **_PassOneReferences_**                 ??????
