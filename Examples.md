@@ -61,7 +61,7 @@ The is a simple example of the configuration files for active Contacts.
      "PassOneReferences": [
      ]
    }
-		```
+```
 
 
 
