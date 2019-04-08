@@ -12,9 +12,9 @@
     * [Schema File](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Schema)
     * [Export Config](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Export)
     * [Import Config](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Import)
-* [Example](https://github.com/Capgemini/xrm-datamigration/wiki/Examples)
-    * [Solution Extraction](https://github.com/Capgemini/xrm-datamigration/wiki/Eamples#Solution-Extraction)
-    * [Solution Build](https://github.com/Capgemini/xrm-datamigration/wiki/Exampes#Solution-Build)
+* [Examples](https://github.com/Capgemini/xrm-datamigration/wiki/Examples)
+    * [Solution Extraction](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Solution-Extraction)
+    * [Solution Build](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Solution-Build)
 
 ## Description
 
