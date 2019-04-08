@@ -147,13 +147,10 @@ The is a example of the configuration files for Team and Queues.
      "PassOneReferences": [
      ]
    }
-		```
-
-
-
+```
 ## Example 3
 
-The is a simple example of the configuration files for active Contacts.
+This example of the configuration files are for Teams and Team Roles.
 
 1. **Schema File**  
 
@@ -213,14 +210,9 @@ The is a simple example of the configuration files for active Contacts.
    }
 ```
 
-
-
-
-
-
 ## Example 4
 
-The is a simple example of the configuration files for active Contacts.
+This example of the configuration files for allocating Business Units, Security Roles, Timezones and Formats for Users.
 
 1. **Schema File**  
 
