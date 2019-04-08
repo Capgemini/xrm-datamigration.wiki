@@ -8,12 +8,14 @@ The is a simple example of the configuration files for active Contacts.
 
 		```xml
 		   <entities >
-		      <entity name="businessunit" displayname="Business Unit" etc="10" primaryidfield="businessunitid" primarynamefield="name" disableplugins="false">
+		      <entity name="contact" displayname="Contact" etc="2" primaryidfield="contactid" primarynamefield="fullname" disableplugins="false">
 		         <fields>
-		            <field displayname="Parent Business" name="parentbusinessunitid" type="entityreference" primaryKey="false" lookupType="businessunit" customfield="false" />
-		            <field displayname="Description" name="description" type="memo" primaryKey="false" customfield="false" />
-		            <field displayname="Name" name="name" type="string" primaryKey="false" customfield="false" />
-		            <field displayname="Business Unit" name="businessunitid" type="guid" primaryKey="true" customfield="false" />
+		            <field displayname="First Name" name="firstname" type="string" />
+		            <field displayname="Last Name" name="lastname" type="string" />
+		            <field displayname="Parent Contact" name="parentcontactid" type="entityreference" lookupType="contact" />
+		            <field displayname="Contact" name="contactid" type="guid" primaryKey="true" />
+		            <field displayname="Home Phone" name="telephone2" type="string" />
+		            <field displayname="Mobile Phone" name="mobilephone" type="string" />
 		         </fields>
 		         <relationships />
 		      </entity>
