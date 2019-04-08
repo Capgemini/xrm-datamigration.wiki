@@ -13,9 +13,10 @@
     * [Export Config](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Export)
     * [Import Config](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Import)
 * [Examples](https://github.com/Capgemini/xrm-datamigration/wiki/Examples)
-    * [Solution Extraction](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Solution-Extraction)
-    * [Solution Build](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Solution-Build)
-
+    * [Example 1 - dddddd](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example1)
+    * [Example 2 - dddddd](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example2)
+    * [Example 3 - dddddd](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example3)
+    * [Example 4 - dddddd](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example4)
 ## Description
 
 This Data Migration project provides a flexible powerful engine based on the XRM SDK which allows CRM Dynamics Configuration, Reference and Seed data to be extracted, stored in version control and loaded to target instances.  This allows data to be managed in the same way as code and a release can be created that can load the required data to support the released functionality.
