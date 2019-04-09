@@ -14,59 +14,96 @@
 
 ## Setup Steps
 
-1. **Add Nuget Package to 'CrmSource' Project**  
-	For simplicity, the extensions are installed via a nuget package. The nuget package is on [nuget.org](https://nuget.org) which is a default package source in Visual Studio.
-	- **Right click** the project -> **Manage NuGet Packages**
-	- Install **MSBuild.Xrm.SourceControl**
+Clone the [Git Repository](https://github.com/Capgemini/xrm-datamigration)
 
-1. **Configuration**  
-	After the Nuget package is installed, two configuration files will be added to the root of the project; *CrmConfiguration.props* and *MappingFile.xml*.
-	
-	1. ***CrmConfiguration.props***  
-		This file is used to configure the connection to the Dynamics instance. 
-		The default file should look like this:
-		
-		```xml
-		<?xml version="1.0" encoding="utf-8"?>
-		<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-		  <PropertyGroup>
-		    <CrmSolutionName>NOT_DEFINED</CrmSolutionName>
-		    <CrmConnectionString>Url=url; Username=user; Password=password; AuthType=Office365;</CrmConnectionString>
-		    <ExportAutoNumberSettings>0</ExportAutoNumberSettings>
-		    <ExportCallendarSettings>0</ExportCallendarSettings>
-		  </PropertyGroup>
-		</Project>
-		```
-		
-		The following elements must be updated:  
+Open example project (Capgemini.Xrm.Datamigration.Examples) and edit configuration file (App.config):
 
-		**CrmSolutionName**: The Name of the Dynamics Solution  
-		**CrmConnectionString**: The connection string that will be used to connect to the Dynamics instance, more information can be found [here](https://msdn.microsoft.com/en-gb/library/mt608573.aspx?f=255&MSPPError=-2147217396).  
-		**ExportAutoNumberSettings**: Option for whether to Export the AutoNumber Settings for the Solution, 0 for No, 1 for Yes  
-		**ExportCallendarSettings**: Option for whether to Export the Callendar Settings for the Solution, 0 for No, 1 for Yes  
+```xml
+  <applicationSettings>
+    <Capgemini.Xrm.Datamigration.Examples.Properties.Settings>
+      <setting name="CrmExportConnectionString" serializeAs="String">
+        <value>Url = https://sourcerepo.dynamics.com; Username=xxxx; Password=xxxx; AuthType=Office365; RequireNewInstance=True;</value>
+      </setting>
+      <setting name="CrmImportConnectionString" serializeAs="String">
+        <value>Url = https://targetrepo.crm4.dynamics.com; Username=xxx; Password=xxxx; AuthType=Office365; RequireNewInstance=True;</value>
+      </setting>
+    </Capgemini.Xrm.Datamigration.Examples.Properties.Settings>
+  </applicationSettings>
+```
+Set up some contacts example in the source CRM Instance 
 
-	1. ***MappingFile.xml***  
-		This configuration is used when the solution zip file is being recompiled from the extracted solution files. The mapping file can define mappings between a file that is contained in the dynamics solution and a file that is stored locally. Examples of files that would usually be desirable to map are Web Resources and Plugin/Custom Workflow Action .dll files. This ensures that the latest version of the files are used to rebuild the solution.   
-	
-		The default file should look like this:  
+Run the console application and follow messages
 
-		```xml
-		<?xml version="1.0" encoding="utf-8"?>
-		<Mapping>
-  
-		</Mapping>
-		```
+In the bin folder there will be output folder and files with exported data created:
 
-		Example file:
+![outputFilesExample.png](./.attachments/outputFilesExample.png)
 
-		```xml
-		<?xml version="1.0" encoding="utf-8"?>
-		<Mapping>
-		  <FileToPath map="WebResources\*.*" to="..\..\Capgemini.CrmPackage\WebResources\**" />
-		  <FileToPath map="WebResources\**\*.*" to="..\..\Capgemini.CrmPackage\WebResources\**" />
-		  <FileToFile map="Capgemini.Workflows.dll" to="..\..\Capgemini.Workflows\bin\**\Capgemini.Workflows.dll" />
-		  <FileToFile map="Capgemini.Plugins.dll" to="..\..\Capgemini.Plugins\bin\**\Capgemini.Plugins.dll" />
-		</Mapping>
-		```
+In the target CRM instance you can check if all contacts are created.
 
-		More information on how to configure the MappingFile.xml can be found [here](https://msdn.microsoft.com/en-us/library/jj602987.aspx#use_command).  
+## Usage
+
+Create a new console app and add [Capgemini.Xrm.DataMigration](https://www.nuget.org/packages/Capgemini.Xrm.DataMigration.Engine) Nuget
+![nugetScreen.png](./.attachments/nugetScreen.png)
+
+Xrm DataMigration Engine classes are available to be used in any custom scenario eg.
+
+*Export Example*
+```c#
+        static void ExportData(string connectionString, string schemaPath, string exportFolderPath)
+        {
+            if (!Directory.Exists(exportFolderPath))
+                Directory.CreateDirectory(exportFolderPath);
+           
+            var tokenSource = new CancellationTokenSource();
+            var serviceClient = new CrmServiceClient(connectionString);
+            var entityRepo = new EntityRepository(serviceClient, new ServiceRetryExecutor());
+            var logger = new ConsoleLogger();
+            var exportConfig = new CrmExporterConfig()
+            {
+                BatchSize = 1000,
+                PageSize = 500,
+                FilePrefix = "EX0.1",
+                JsonFolderPath = exportFolderPath,
+                OneEntityPerBatch = true,
+                SeperateFilesPerEntity = true,
+                TopCount = 10000,
+                CrmMigrationToolSchemaPaths = new List<string>() {schemaPath}
+            };
+
+            // Json Export
+            var fileExporterJson = new CrmFileDataExporter(logger, entityRepo, exportConfig, tokenSource.Token);
+            fileExporterJson.MigrateData();
+
+            // Csv Export
+            var schema = CrmSchemaConfiguration.ReadFromFile(schemaPath);
+            var fileExporterCsv = new CrmFileDataExporterCsv(logger, entityRepo, exportConfig, tokenSource.Token, schema);
+            fileExporterCsv.MigrateData();
+        }
+```
+
+*Import Example*
+```c#
+        public static void ImportData(string connectionString, string schemaPath, string exportFolderPath)
+        {
+            var tokenSource = new CancellationTokenSource();
+            var serviceClient = new CrmServiceClient(connectionString);
+            var entityRepo = new EntityRepository(serviceClient, new ServiceRetryExecutor());
+            var logger = new ConsoleLogger();
+
+            var importConfig = new CrmImportConfig()
+            {
+                FilePrefix = "EX0.1",
+                JsonFolderPath = exportFolderPath,
+                SaveBatchSize = 20
+            };
+
+            // Json Import
+            var fileImporterJson = new CrmFileDataImporter(logger, entityRepo, importConfig, tokenSource.Token);
+            fileImporterJson.MigrateData();
+
+            //Csv Import
+            var schema = CrmSchemaConfiguration.ReadFromFile(schemaPath);
+            var fileImporterCsv = new CrmFileDataImporterCsv(logger, entityRepo, importConfig, schema, tokenSource.Token);
+            fileImporterCsv.MigrateData();
+        }
+```
