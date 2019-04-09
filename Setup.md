@@ -1,16 +1,12 @@
 # Setup
 
-## Prerequisites  
-
-- **Powershell 4.0+**  
-  The Powershell scripts that are executed as part of these extensions require Powershell 4.0 or later.
-- **Solution and Class Library Project created in Visual Studio**  
-  Solution and Project can be named anything, but a suggested name for project is *[Namespace]*.CrmSource.csproj.
-
 ## Dependencies
-- **Microsoft.Xrm.Data.PowerShell** - [Microsoft.Xrm.Data.PowerShell GitHub project](https://github.com/seanmcne/Microsoft.Xrm.Data.PowerShell) - PowerShell wrapper for CRM SDK  [CrmServiceClient](https://msdn.microsoft.com/en-us/library/microsoft.xrm.tooling.connector.crmserviceclient_methods(v=crm.6).aspx) class.
-- **Microsoft.CrmSdk.CoreTools** - [Microsoft.CrmSdk.CoreTools Nuget package](https://www.nuget.org/packages/Microsoft.CrmSdk.CoreTools/) - Offical Microsoft CRM SDK core tools
-- **CreateNewNuGetPackageFromProjectAfterEachBuild** - [CreateNewNuGetPackageFromProjectAfterEachBuild Nuget package](https://www.nuget.org/packages/CreateNewNuGetPackageFromProjectAfterEachBuild/) - helper package to build nuget packages
+- **CsvHelper** - [CsvHelper Nuget package](https://www.nuget.org/packages/CsvHelper/) - 
+A library for reading and writing CSV files. Extremely fast, flexible, and easy to use. Supports reading and writing of custom class objects.
+- **Microsoft.CrmSdk.CoreAssemblies** - [Microsoft.CrmSdk.CoreAssemblies Nuget package](https://www.nuget.org/packages/Microsoft.CrmSdk.CoreAssemblies/) - This package contains the official Microsoft.Xrm.Sdk.dll and Microsoft.Crm.Sdk.Proxy.dll assemblies plus tools and has been authored by the Microsoft Common Data Service SDK team.
+- **Newtonsoft.Json** - [Newtonsoft.Json Nuget package](https://www.nuget.org/packages/Newtonsoft.Json/) - Popular high-performance JSON framework for .NET
+- **Polly** - [Polly Nuget package](https://www.nuget.org/packages/Polly/) - Polly is a library that allows developers to express resilience and transient fault handling policies such as Retry, Circuit Breaker, Timeout, Bulkhead Isolation, and Fallback in a fluent and thread-safe manner.
+
 
 ## Setup Steps
 
