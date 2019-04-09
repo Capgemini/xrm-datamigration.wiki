@@ -17,7 +17,7 @@
     * [Example 2 New Teams and Team Roles](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-2)
     * [Example 3 Updating Teams and Team Roles](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-3)
     * [Example 4 Users](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-4)
-    * [Example 5 Calendars](https://github.com/Capgemini/xrm-datamigration/wiki/Calendars)
+    * [Example 5 Calendars](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Calendars)
 
 ## Description
 
