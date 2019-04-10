@@ -13,11 +13,13 @@
     * [Export Config](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Export)
     * [Import Config](https://github.com/Capgemini/xrm-datamigration/wiki/Config#Import)
 * [Examples](https://github.com/Capgemini/xrm-datamigration/wiki/Examples)
-    * [Example 1 Active Contacts](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-1)
-    * [Example 2 New Teams and Team Roles](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-2)
-    * [Example 3 Updating Teams and Team Roles](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-3)
-    * [Example 4 Users](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Example-4)
+    * [Example 1 Active Contacts](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Contacts)
+    * [Example 2 New Teams and Team Roles](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Teams-and-Queues)
+    * [Example 3 Updating Teams and Team Roles](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Teams-and-Team-Roles)
+    * [Example 4 Users](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#User-Setup)
     * [Example 5 Calendars](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Calendars)
+    * [Example 6 Calendars](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Many-To-Many)
+    * [Example 7 Calendars](https://github.com/Capgemini/xrm-datamigration/wiki/Examples#Organisation-Hierarchy)
 
 ## Description
 
