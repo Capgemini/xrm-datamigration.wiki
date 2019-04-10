@@ -361,7 +361,7 @@ Schema used:
 ```
 ## Organisation Hierarchy
 
-This is a complex example of the configuration files for active Contacts.
+This is a complex example of the configuration files for extracting and loading ??????????????????/.
 
 1. **Schema File**  
 
