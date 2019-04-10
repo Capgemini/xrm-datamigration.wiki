@@ -101,8 +101,8 @@ Json file format for the above code will be:
 
 Config Key | Description
 --- | ---
-**_ExcludedFields_** | Names of fields which will be excluded from data query for all entities, usually used for some system fields
-**_FetchXMLFolderPath_** | Optional path to folder with FetchXml xml files containing queries to retrieve data, used in connection with **_CrmMigrationToolSchemaPaths_** and **_CrmMigrationToolSchemaFilters_**
+**_ExcludedFields_** | Names of fields which will be excluded from data query for all entities, usually used for some system fields when the full schema is generated.
+**_FetchXMLFolderPath_** | Optional path to folder with FetchXml xml files containing queries to retrieve data.  Combinations of FetchXml and Schema can be used to define the full export list.  This used in connection with **_CrmMigrationToolSchemaPaths_** and **_CrmMigrationToolSchemaFilters_**
 **_CrmMigrationToolSchemaPaths_** | Path to the schema file, multiple schema files are supported 
 **_CrmMigrationToolSchemaFilters_** | Fetch XML filters for exported entities
 **_PageSize_** | Defines the number of records to be read in a single page.
@@ -110,10 +110,10 @@ Config Key | Description
 **_TopCount_** | Upper limit on the number of records that are exported.
 **_OnlyActiveRecords_** | Restricts the export based on records status.
 **_JsonFolderPath_**  | Defines the folder that holds the exported files.
-**_OneEntityPerBatch_** | Batch settings applies for each entity type seperately
+**_OneEntityPerBatch_** | Only applies of **_SeperateFilesPerEntity_** is false. If this is false then Export files are created upto the **_BatchSize_** value containing data from one or more entities.
 **_FilePrefix_** | Defines the common prefix for all exported files
-**_SeperateFilesPerEntity_** | Ensures that each entity type will be saved to a seperate file, otherwise there might be multiple etities types in one file
-**_LookupMapping_** | Adds additional data to exported files which during the import process is used to find existing records in the system. Supports complex keys composed from multiple columns
+**_SeperateFilesPerEntity_** | Ensures that each entity type will be saved to a seperate file, otherwise there might be multiple entities types in one file basedon the setting of **_OneEntityPerBatch_**.
+**_LookupMapping_** | Adds additional data to exported files which during the import process is used to find existing records in the system to reconstruct references. Supports complex keys composed from multiple columns
 
 ## Import Config
 Import config file is used by the engine to configure different processors which together controls the import process. 
