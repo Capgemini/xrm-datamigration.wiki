@@ -229,7 +229,7 @@ Config Key | Description
 **_IgnoreStatuses_** | No entity statuses are set up even if exist in exported files
 **_IgnoreStatusesExceptions_** | List of entites for which statuses will be updated even if **_IgnoreStatuses_** is False
 **_IgnoreSystemFields_** | Ignores system fields during import, even if exist in the exported files. System fields are: "createdby", "createdonbehalfby", "createdon", "importsequencenumber", "modifiedby", "modifiedonbehalfby", "modifiedon", "owneridtype", "owningbusinessunit", "owningteam", "owninguser", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "versionnumber", "transactioncurrencyid", "organizationid"
-**_MigrationConfig.ApplyAliasMapping_** | Configures how additonal mapping data is used durng import. False - not used, True - used to find record first in the target system
+**_MigrationConfig.ApplyAliasMapping_** | Configures how the **LookupMapping** data included in the exported files is used during import. False - the values in Export files are not used, True - the values in Export files are used to find record first in the target system
 **_MigrationConfig.Mappings_** | Guid mapping configured in Entity level for entity Id. If found in source files will be replaced as configured 
 **_MigrationConfig.SourceRootBUName_** | Root Business Unit Name from the exported files
 **_AdditionalFieldsToIgnore_** | List of fields to be ignored for all entities even if they exist in the exported files
