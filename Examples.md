@@ -1,6 +1,6 @@
 # Examples
 
-## Example 1
+## Contacts
 
 The is a simple example of the configuration files for active Contacts.
 
@@ -69,9 +69,9 @@ The is a simple example of the configuration files for active Contacts.
 
  
 
-## Example 2
+## Teams and Queues
 
-The is a example of the configuration files for Team and Queues.
+The is a example of the schema file for Team and Queues.  The export and import config from the Contacts example can be used for this scenario.
 
 1. **Schema File**  
 
@@ -108,49 +108,10 @@ The is a example of the configuration files for Team and Queues.
 </entities>
 ```
 
-2. **Export Config**  
 
-```json
-   {
-     "CrmMigrationToolSchemaPaths": [
-        "ConfigDataSchema.xml"
-     ],
-     "CrmMigrationToolSchemaFilters": {
-     },
-     "PageSize": 1000,
-     "BatchSize": 1000,
-     "TopCount": 10000,
-     "OnlyActiveRecords": false,
-     "JsonFolderPath": "Extract",
-     "OneEntityPerBatch": true,
-     "FilePrefix": "EX0.1",
-     "SeperateFilesPerEntity": true,
-     "LookupMapping": {}
-   }
-```
+## Teams and Team Roles
 
-3. **Import Config**  
-
-```json
-   {
-     "IgnoreStatuses": false,
-     "IgnoreSystemFields": true,
-     "MigrationConfig": {
-     "ApplyAliasMapping": true,
-     "SourceRootBUName": "Example1BU",
-       "Mappings": {}
-     },
-     "SaveBatchSize": 200,
-     "JsonFolderPath": "Extract",
-     "DeactivateAllProcesses": false,
-     "FilePrefix": "EX0.1",
-     "PassOneReferences": [
-     ]
-   }
-```
-## Example 3
-
-This example of the configuration files are for Teams and Team Roles.
+This example of the schema file are for Teams and Team Roles.
 
 1. **Schema File**  
 
@@ -169,50 +130,11 @@ This example of the configuration files are for Teams and Team Roles.
 </entities>
 ```
 
-2. **Export Config**  
 
-```json
-   {
-     "CrmMigrationToolSchemaPaths": [
-        "ConfigDataSchema.xml"
-     ],
-     "CrmMigrationToolSchemaFilters": {
-     },
-     "PageSize": 1000,
-     "BatchSize": 1000,
-     "TopCount": 10000,
-     "OnlyActiveRecords": false,
-     "JsonFolderPath": "Extract",
-     "OneEntityPerBatch": true,
-     "FilePrefix": "EX0.1",
-     "SeperateFilesPerEntity": true,
-     "LookupMapping": {}
-   }
-```
 
-3. **Import Config**  
+## User Setup
 
-```json
-   {
-     "IgnoreStatuses": false,
-     "IgnoreSystemFields": true,
-     "MigrationConfig": {
-     "ApplyAliasMapping": true,
-     "SourceRootBUName": "Example1BU",
-       "Mappings": {}
-     },
-     "SaveBatchSize": 200,
-     "JsonFolderPath": "Extract",
-     "DeactivateAllProcesses": false,
-     "FilePrefix": "EX0.1",
-     "PassOneReferences": [
-     ]
-   }
-```
-
-## Example 4
-
-This example of the configuration files for allocating Business Units, Security Roles, Timezones and Formats for Users.
+This example of the configuration files for allocating Business Units, Security Roles, Timezones and Formats for existing Users.
 
 1. **Schema File**  
 
@@ -247,47 +169,6 @@ This example of the configuration files for allocating Business Units, Security 
     <relationships />
   </entity>
  </entities>
-```
-
-2. **Export Config**  
-
-```json
-   {
-     "CrmMigrationToolSchemaPaths": [
-        "ConfigDataSchema.xml"
-     ],
-     "CrmMigrationToolSchemaFilters": {
-     },
-     "PageSize": 1000,
-     "BatchSize": 1000,
-     "TopCount": 10000,
-     "OnlyActiveRecords": false,
-     "JsonFolderPath": "Extract",
-     "OneEntityPerBatch": true,
-     "FilePrefix": "EX0.1",
-     "SeperateFilesPerEntity": true,
-     "LookupMapping": {}
-   }
-```
-
-3. **Import Config**  
-
-```json
-   {
-     "IgnoreStatuses": false,
-     "IgnoreSystemFields": true,
-     "MigrationConfig": {
-     "ApplyAliasMapping": true,
-     "SourceRootBUName": "Example1BU",
-       "Mappings": {}
-     },
-     "SaveBatchSize": 200,
-     "JsonFolderPath": "Extract",
-     "DeactivateAllProcesses": false,
-     "FilePrefix": "EX0.1",
-     "PassOneReferences": [
-     ]
-   }
 ```
 
 ## Calendars
