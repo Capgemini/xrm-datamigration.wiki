@@ -227,18 +227,18 @@ Json file format for the above code will be:
 Config Key | Description
 --- | ---
 **_IgnoreStatuses_** | No entity statuses are set up even if exist in exported files
-**_IgnoreStatusesExceptions_** | List of entites for which statuses will be updated even if **_IgnoreStatuses_** is False
-**_IgnoreSystemFields_** | Ignores system fields during import, even if exist in the exported files. System fields are: "createdby", "createdonbehalfby", "createdon", "importsequencenumber", "modifiedby", "modifiedonbehalfby", "modifiedon", "owneridtype", "owningbusinessunit", "owningteam", "owninguser", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "versionnumber", "transactioncurrencyid", "organizationid"
-**_MigrationConfig.ApplyAliasMapping_** | Configures how the **LookupMapping** data included in the exported files is used during import. False - the values in Export files are not used, True - the values in Export files are used to find record first in the target system
-**_MigrationConfig.Mappings_** | Guid mapping configured in Entity level for entity Id. If found in source files will be replaced as configured 
-**_MigrationConfig.SourceRootBUName_** | Root Business Unit Name from the exported files
+**_IgnoreStatusesExceptions_** | List of entites for which statuses will be updated even if **_IgnoreStatuses_** is True
+**_IgnoreSystemFields_** | Ignores system fields during import, even if exist in the exported files. System fields are ignored are: "createdby", "createdonbehalfby", "createdon", "importsequencenumber", "modifiedby", "modifiedonbehalfby", "modifiedon", "owneridtype", "owningbusinessunit", "owningteam", "owninguser", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "versionnumber", "transactioncurrencyid", "organizationid"
+**_MigrationConfig.ApplyAliasMapping_** | Configures how the **_LookupMapping_** data included in the exported files are used during import. False - the values in Export files are not used, True - the values in Export files are used to find records first in the target system
+**_MigrationConfig.Mappings_** | Guid mappings are configured at the Entity level. If Guid is found in source file it  will be replaced as configured prior to import to the target instance. 
+**_MigrationConfig.SourceRootBUName_** | Defines Root Business Unit Name in the exported files.  These are then replaced by the Root Business Unit Name in the target instance.
 **_AdditionalFieldsToIgnore_** | List of fields to be ignored for all entities even if they exist in the exported files
 **_SaveBatchSize_** | Batch size used for "ExecuteMultiple" request to save data to Dynamics 365
 **_JsonFolderPath_**  | Defines the folder that holds the exported files.
 **_EntitiesToSync_** | Enforces in the target system to have only entities included in the export files. **_Very risky seeting, use on your own risk, will delete records from Dynamics which don;t exist in files_**
-**_NoUpsertEntities_** | No Upsert request (in one call update or create) will be used for the configured entities, it will try to update but if record does not exist will do creaet requests
-**_PluginsToDeactivate_** | List of plugins to deactivate before import, they will be automatically activated after import is finsihed
-**_ProcessesToDeactivate_** | List of processes (workflows) to  to deactivate before import, they will be automatically activated after import is finsihed
-**_DeactivateAllProcesses_** | Deactivates all active plugins and workflows before import, ignoring the previous selective configuration,  they will be automatically activated after import is finsihed
+**_NoUpsertEntities_** | The Upsert request (in one call update or create) will not be used for the configured entities.  When loading these entities the engine will try to update but if record does not exist it will do a create request. 
+**_PluginsToDeactivate_** | List of plugins to deactivate before import, the Plugins deactivated will be automatically activated after import is finished
+**_ProcessesToDeactivate_** | List of processes (workflows) to  to deactivate before import, the processes deactivated will be automatically activated after import is finsihed
+**_DeactivateAllProcesses_** | Deactivates all active plugins and workflows before import, ignoring the previous selective configuration,  the plugins and processes deactivated will be automatically activated after import is finished
 **_FilePrefix_** | Defines the common prefix for all exported files
-**_PassOneReferences_** | Used by engine to define the list of entities for which references will be created in one go,  if empty then the default list is used: "businessunit", "uom", "uomschedule", "queue" 
+**_PassOneReferences_** | Used by engine to define the list of entities (references) which will be created in one go,  if empty then the default list is used: "businessunit", "uom", "uomschedule", "queue" 
