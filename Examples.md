@@ -359,6 +359,81 @@ Schema used:
     </fields>
   </entity>
 ```
+## Many to Many
+
+This is an example of the configuration files for many to many relationships.
+
+1. **Schema File**  
+
+```xml
+<entities >
+  <entity name="opportunity" displayname="Opportunity" etc="3" primaryidfield="opportunityid" primarynamefield="name" disableplugins="false">
+    <fields>
+      <field displayname="Opportunity" name="opportunityid" type="guid" primaryKey="true" />
+      <field displayname="Topic" name="name" type="string" />
+    </fields>
+    <relationships>
+      <relationship name="opportunitycompetitors" manyToMany="true" isreflexive="false" relatedEntityName="opportunitycompetitors" m2mTargetEntity="competitor" m2mTargetEntityPrimaryKey="competitorid" />
+    </relationships>
+  </entity>
+  <entity name="competitor" displayname="Competitor" etc="123" primaryidfield="competitorid" primarynamefield="name" disableplugins="false">
+    <fields>
+      <field displayname="Competitor " name="competitorid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="name" type="string" />
+    </fields>
+    <relationships>
+    </relationships>
+  </entity>
+</entities>
+```
+
+2. **Export Config**  
+
+```json
+   {
+     "CrmMigrationToolSchemaPaths": [
+        "ConfigDataSchema.xml"
+     ],
+     "CrmMigrationToolSchemaFilters": {
+     },
+     "PageSize": 1000,
+     "BatchSize": 1000,
+     "TopCount": 10000,
+     "OnlyActiveRecords": false,
+     "JsonFolderPath": "Extract",
+     "OneEntityPerBatch": true,
+     "FilePrefix": "EX0.1",
+     "SeperateFilesPerEntity": true,
+     "LookupMapping": {}
+   }
+```
+
+3. **Import Config**  
+
+```json
+   {
+     "IgnoreStatuses": false,
+     "IgnoreSystemFields": true,
+     "MigrationConfig": {
+     "ApplyAliasMapping": true,
+     "SourceRootBUName": "Example1BU",
+       "Mappings": {}
+     },
+     "SaveBatchSize": 200,
+     "JsonFolderPath": "Extract",
+     "DeactivateAllProcesses": false,
+     "FilePrefix": "EX0.1",
+     "PassOneReferences": [
+     ]
+   }
+```
+
+
+
+
+
+ 
+
 ## Organisation Hierarchy
 
 This is a complex example of the configuration files for extracting and loading ??????????????????/.
