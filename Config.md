@@ -153,7 +153,8 @@ It can be constructed directly in code:
                     new Tuple<string, string>("Plugin.dll", "Plugin 1"),
                     new Tuple<string, string>("Plugin.dll", "Plugin 2")
                 },
-                ProcessesToDeactivate = new List<string>() { "Process 1", "Process 2" }
+                ProcessesToDeactivate = new List<string>() { "Process 1", "Process 2" },
+                NoUpdateEntities = new List<string> { "account" },
             };
 ```
 
@@ -220,7 +221,10 @@ Json file format for the above code will be:
 	  "PassOneReferences": [
 		  "queue",
 		  "businessunit"
-	  ]
+	  ],
+          "NoUpdateEntities": [
+                  "account",
+          ],
   }
 ```
 
@@ -242,3 +246,5 @@ Config Key | Description
 **_DeactivateAllProcesses_** | Deactivates all active plugins and workflows before import, ignoring the previous selective configuration,  the plugins and processes deactivated will be automatically activated after import is finished
 **_FilePrefix_** | Defines the common prefix for all exported files
 **_PassOneReferences_** | Used by engine to define the list of entities (references) which will be created in one go,  if empty then the default list is used: "businessunit", "uom", "uomschedule", "queue" 
+**_NoUpdateEntities_** | List of entities where the engine will only ever create records, it will not update them.
+
